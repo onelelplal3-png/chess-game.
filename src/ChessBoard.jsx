@@ -2,10 +2,26 @@
 import React, { useState } from "react";
 import { Chess } from "chess.js";
 
+  
 const pieces = {
-  w: { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" },
-  b: { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }
+  w: {
+    k: "♚",
+    q: "♛",
+    r: "♜",
+    b: "♝",
+    n: "♞",
+    p: "♟"
+  },
+  b: {
+    k: "♚",
+    q: "♛",
+    r: "♜",
+    b: "♝",
+    n: "♞",
+    p: "♟"
+  }
 };
+
 
 export default function ChessBoard() {
   const [game, setGame] = useState(() => new Chess());

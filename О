@@ -1,0 +1,61 @@
+
+import React, { useState } from "react";
+
+export default function App() {
+  const [page, setPage] = useState("home");
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="logo" onClick={() => setPage("home")}>
+          ♟ CHESS
+        </div>
+        <button className="profile-btn" onClick={() => setPage("profile")}>
+          Профиль
+        </button>
+      </header>
+
+      <main className="main">
+        {page === "home" && (
+          <>
+            <section className="hero">
+              <h1>Твоя шахматная арена</h1>
+              <p>Играй. Развивайся. Побеждай.</p>
+              <button className="play-btn" onClick={() => setPage("play")}>
+                Играть
+              </button>
+            </section>
+
+            <section className="menu">
+              <button onClick={() => setPage("play")}>♟ Играть онлайн</button>
+              <button onClick={() => setPage("training")}>♞ Тренировка</button>
+              <button onClick={() => setPage("profile")}>👤 Профиль</button>
+              <button onClick={() => setPage("settings")}>⚙ Настройки</button>
+            </section>
+          </>
+        )}
+
+        {page !== "home" && (
+          <section className="subpage">
+            <h1>
+              {{
+                play: "Играть онлайн",
+                training: "Тренировка",
+                profile: "Профиль игрока",
+                settings: "Настройки"
+              }[page]}
+            </h1>
+            <p>Этот раздел мы скоро реализуем.</p>
+            <button onClick={() => setPage("home")}>
+              ← Назад
+            </button>
+          </section>
+        )}
+      </main>
+
+      <footer>
+        CHESS © 2026
+      </footer>
+    </div>
+  );
+}
